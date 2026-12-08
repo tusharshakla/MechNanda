@@ -1,0 +1,108 @@
+{
+  "features": [
+    "station_sequence",
+    "standard_cycle_time",
+    "actual_cycle_time",
+    "cycle_time_ratio",
+    "cycle_time_delta",
+    "processing_time_min",
+    "downtime_min",
+    "waiting_time_min",
+    "blocked_time_min",
+    "buffer_level_qty",
+    "buffer_fill_pct",
+    "buffer_growth_rate",
+    "machine_utilization_pct",
+    "operator_efficiency_pct",
+    "defect_rate_pct",
+    "availability_pct",
+    "performance_pct",
+    "quality_pct",
+    "oee_pct",
+    "ct_roll_mean_3h",
+    "ct_roll_std_3h",
+    "util_roll_mean_3h",
+    "waiting_roll_mean_3h",
+    "downtime_roll_sum_3h",
+    "ct_roll_mean_6h",
+    "util_roll_mean_6h",
+    "ct_momentum_3h",
+    "waiting_momentum_3h",
+    "shift_num",
+    "hour_of_shift",
+    "is_night_shift"
+  ],
+  "station_to_id": {
+    "ST1_RAW_PREP": 0,
+    "ST2_CNC_MACHINING": 1,
+    "ST3_GRINDING": 2,
+    "ST4_INSPECTION": 3,
+    "ST5_ASSEMBLY": 4,
+    "ST6_PACKAGING": 5
+  },
+  "id_to_station": {
+    "0": "ST1_RAW_PREP",
+    "1": "ST2_CNC_MACHINING",
+    "2": "ST3_GRINDING",
+    "3": "ST4_INSPECTION",
+    "4": "ST5_ASSEMBLY",
+    "5": "ST6_PACKAGING"
+  },
+  "metrics": {
+    "random_forest": {
+      "accuracy": 0.738,
+      "precision": 0.7429,
+      "recall": 0.738,
+      "f1_score": 0.7372,
+      "roc_auc": 0.8603,
+      "confusion_matrix": [
+        [
+          1359,
+          143,
+          64
+        ],
+        [
+          127,
+          218,
+          217
+        ],
+        [
+          24,
+          104,
+          336
+        ]
+      ]
+    },
+    "xgboost": {
+      "accuracy": 0.728,
+      "precision": 0.7106,
+      "recall": 0.728,
+      "f1_score": 0.7162,
+      "roc_auc": 0.8594,
+      "confusion_matrix": [
+        [
+          1411,
+          109,
+          46
+        ],
+        [
+          196,
+          177,
+          189
+        ],
+        [
+          47,
+          118,
+          299
+        ]
+      ]
+    },
+    "station_predictor": {
+      "accuracy": 0.5405
+    },
+    "ct_forecaster": {
+      "rmse_minutes": 0.8109,
+      "r2_score": 0.8219
+    }
+  }
+}
