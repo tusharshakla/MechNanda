@@ -45,7 +45,8 @@ class BottleneckPredictor:
         """Load serialized models, retraining automatically on runtime/pickle mismatch."""
         try:
             self._load_artifacts()
-        except (FileNotFoundError, ModuleNotFoundError, ImportError, AttributeError, ValueError):
+        except Exception as exc:
+            print(f"Model artifact load failed ({type(exc).__name__}: {exc}); retraining for current runtime...")
             from src.ml.train import train_bottleneck_models
             train_bottleneck_models()
             self._load_artifacts()
