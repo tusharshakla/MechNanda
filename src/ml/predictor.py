@@ -26,17 +26,29 @@ class BottleneckPredictor:
     Unified inference service for shop-floor bottleneck early-warning.
     """
     def __init__(self):
+        self._load_or_retrain_models()
+
+        self.feature_cols = self.metadata["features"]
+        self.id_to_station = {int(k): v for k, v in self.metadata["id_to_station"].items()}
+        self.station_to_id = self.metadata["station_to_id"]
+
+    def _load_artifacts(self):
         self.rf_model = joblib.load(MODELS_DIR / "rf_bottleneck_model.joblib")
         self.xgb_model = joblib.load(MODELS_DIR / "xgb_bottleneck_model.joblib")
         self.station_model = joblib.load(MODELS_DIR / "station_bottleneck_model.joblib")
         self.ct_regressor = joblib.load(MODELS_DIR / "ct_regressor_model.joblib")
-        
+
         with open(MODELS_DIR / "model_metadata.json", "r") as f:
             self.metadata = json.load(f)
-            
-        self.feature_cols = self.metadata["features"]
-        self.id_to_station = {int(k): v for k, v in self.metadata["id_to_station"].items()}
-        self.station_to_id = self.metadata["station_to_id"]
+
+    def _load_or_retrain_models(self):
+        """Load serialized models, retraining automatically on runtime/pickle mismatch."""
+        try:
+            self._load_artifacts()
+        except (FileNotFoundError, ModuleNotFoundError, ImportError, AttributeError, ValueError):
+            from src.ml.train import train_bottleneck_models
+            train_bottleneck_models()
+            self._load_artifacts()
         
     def predict_workstations(self, df_snapshot: pd.DataFrame) -> List[Dict[str, Any]]:
         """
